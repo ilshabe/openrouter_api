@@ -15,8 +15,8 @@ use tokio_util::codec::{FramedRead, LinesCodec};
 use tokio_util::io::StreamReader;
 
 // Streaming safety limits to prevent memory exhaustion
-const MAX_LINE_LENGTH: usize = 64 * 1024; // 64KB per line
-const MAX_TOTAL_CHUNKS: usize = 10_000; // Maximum chunks per stream
+const MAX_LINE_LENGTH: usize = 1024 * 1024; // 1MB per line (increased from 64KB)
+const MAX_TOTAL_CHUNKS: usize = 100_000; // Maximum chunks per stream (increased from 10,000)
 
 pub struct ChatApi {
     pub client: Client,

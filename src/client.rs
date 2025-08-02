@@ -209,7 +209,7 @@ impl OpenRouterClient<Ready> {
     ) -> Result<Self> {
         OpenRouterClient::new()
             .skip_url_configuration()
-            .with_timeout_secs(60) // 60 second timeout for production
+            .with_timeout_secs(900) // 15 minutes timeout for production (increased from 60 seconds)
             .with_retries(5, 1000) // 5 retries with 1s initial backoff
             .configure(api_key, Some(app_url), Some(app_name))
     }
@@ -227,7 +227,7 @@ impl OpenRouterClient<Unconfigured> {
                 http_referer: None,
                 site_title: None,
                 user_id: None,
-                timeout: Duration::from_secs(30),
+                timeout: Duration::from_secs(900), // 15 minutes (increased from 30 seconds)
                 retry_config: RetryConfig::default(),
             },
             http_client: None,
